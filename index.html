@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket Rail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Ticket Rail</h1>
+      <p class="tagline">Takeout and delivery counter board</p>
+    </div>
+    <div class="board-tools">
+      <button type="button" id="export-btn">Export</button>
+      <button type="button" id="import-btn">Import</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <p id="board-message" class="board-message" role="status" hidden></p>
+
+  <form id="ticket-form" class="ticket-form" novalidate>
+    <div class="field">
+      <label for="order-name">Order name or number</label>
+      <input id="order-name" name="orderName" type="text" autocomplete="off" required>
+    </div>
+
+    <fieldset class="field type-field">
+      <legend>Type</legend>
+      <div class="type-choices">
+        <label class="choice">
+          <input type="radio" name="orderType" value="pickup" checked>
+          Pickup
+        </label>
+        <label class="choice">
+          <input type="radio" name="orderType" value="delivery">
+          Delivery
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="field field-wide">
+      <label for="order-items">Items</label>
+      <textarea id="order-items" name="items" rows="3" required></textarea>
+    </div>
+
+    <div class="field field-wide">
+      <label for="order-notes">Notes <span class="optional">(optional)</span></label>
+      <textarea id="order-notes" name="notes" rows="2"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="primary">Add ticket</button>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </div>
+  </form>
+
+  <main class="board" aria-label="Order ticket board">
+    <section class="column" data-column="making" aria-labelledby="heading-making">
+      <header class="column-head">
+        <h2 id="heading-making">Making</h2>
+        <span class="count" id="count-making">0</span>
+      </header>
+      <div class="ticket-list" id="list-making"></div>
+    </section>
+
+    <section class="column" data-column="ready" aria-labelledby="heading-ready">
+      <header class="column-head">
+        <h2 id="heading-ready">Ready</h2>
+        <span class="count" id="count-ready">0</span>
+      </header>
+      <div class="ticket-list" id="list-ready"></div>
+    </section>
+
+    <section class="column" data-column="out" aria-labelledby="heading-out">
+      <header class="column-head">
+        <h2 id="heading-out">Out</h2>
+        <span class="count" id="count-out">0</span>
+        <button type="button" id="clear-out-btn" class="clear-out">Clear all Out</button>
+      </header>
+      <div class="ticket-list" id="list-out"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
