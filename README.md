@@ -19,3 +19,7 @@ Tickets are stored only in this browser on this computer, under the localStorage
 **Export** downloads the current board as `ticket-rail.json`. **Import** asks for confirmation, then replaces the board with the tickets in the chosen JSON file. If the file is not a valid board, Ticket Rail shows a message and leaves the current board unchanged.
 
 Clearing browser data clears the board unless it was exported first.
+
+## License
+
+MIT. See LICENSE.
